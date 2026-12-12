@@ -1,0 +1,4 @@
+int main() {
+    int a,b,res;
+    res = (a + b) * (a - b) / b;
+}
