@@ -25,12 +25,16 @@ public class Coder {
         return code;
     }
 
-    public void generate(List<String> polis){
+    /**
+     * Генерирует байт-код по полизу
+     * @param poliz
+     */
+    public void generate(List<String> poliz){
         code.clear();
         depth = 0;
         maxDepth = 0;
         slotLabel = 1;
-        for(String elm:polis){
+        for(String elm:poliz){
             if (elm.equals("_start")) g0();
             else if (elm.equals("_end")) g1();
             else if (elm.matches("\\d+")) g11(elm);
@@ -53,27 +57,49 @@ public class Coder {
         }
 
     }
+
+    /**
+     * Генерирует начало программы
+     */
     public void g0(){
         code.add("public static main([Ljava/lang/String;)V");
     }
+    /**
+     * Генерирует конец программы
+     */
     public void g1(){
         code.add("return");
         code.add("MAXSTACK = " + Math.max(maxDepth, 1));
         code.add("MAXLOCALS = " + Math.max(slotLabel, 1));
     }
+    /**
+     * Присваивает текущую переменную для присваивания
+     */
     public void g2(String var){
         currentVar = var;
     }
+    /**
+     * Генерирует чтение локальной переменной
+     * @param var имя переменной
+     */
     public void g3(String var){
         code.add("iload "+slot(var));
         depth++;
         if(depth>maxDepth) maxDepth=depth;
     }
+    /**
+     * Генерирует снятие значения с вершины стека и присваение
+     * ее текущей локальной переменной
+     */
     public void g6(){
         code.add("istore "+slot(currentVar));
         depth--;
         if(depth>maxDepth) maxDepth=depth;
     }
+    /**
+     * Генерирует выполнение соответствующей арифметической операции
+     * @param op знак операции
+     */
     public void g10(String op){
         switch (op){
             case "+":
@@ -89,6 +115,10 @@ public class Coder {
         }
         depth--;
     }
+    /**
+     * Генерирует помещение на стек соответствующей константы
+     * @param lit значение константы
+     */
     public void g11(String lit){
         int var = Integer.parseInt(lit);
         if(var>=0 && var<=5) code.add("iconst_"+var);
@@ -98,19 +128,43 @@ public class Coder {
         depth += 1;
         if(depth>maxDepth) maxDepth=depth;
     }
+    /**
+     * Размещает метку в коде без преобразования
+     * @param label имя метки
+     */
     public void g12(String label){
         code.add(label);
     }
+    /**
+     * Генерирует безусловный переход на метку
+     * @param label имя метки
+     */
     public void g14(String label){
         code.add("goto "+label);
     }
+
+    /**
+     * Генерирует условный переход по несовпадению операндов
+     * @param elm элемент полиза
+     */
     public void g17(String elm){
         code.add("if_icmpne " + elm.substring(11));
         depth -= 2;
     }
+
+    /**
+     * Размещает метку перехода в коде
+     * @param elm метка
+     */
     public void g18(String elm){
         code.add(elm);
     }
+
+    /**
+     * Возвращает номер слота локальной переменной
+     * @param var имя переменной
+     * @return номер слота в памяти стека
+     */
     private int slot(String var){
         Integer s = slots.get(var);
         if (s == null) { s = slotLabel; slots.put(var, s); slotLabel++; }

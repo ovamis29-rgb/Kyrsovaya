@@ -104,7 +104,7 @@
                                                          </font>
                                                       </Label>
                                                       <ListView fx:id="tokensListView" maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS" />
-                                                      <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Лексичексие ошибки">
+                                                      <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Консоль">
                                                          <font>
                                                             <Font size="16.0" />
                                                          </font>
@@ -147,7 +147,7 @@
                                                    </font>
                                                 </Label>
                                                 <ListView fx:id="polisListView" prefHeight="200.0" prefWidth="200.0" />
-                                                <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Семантические ошибки">
+                                                <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Консоль">
                                                    <font>
                                                       <Font size="16.0" />
                                                    </font>
@@ -161,7 +161,7 @@
                             </TitledPane>
                           </panes>
                         </Accordion>
-                        <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Генерация кода">
+                        <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Консоль генерации кода">
                            <font>
                               <Font size="16.0" />
                            </font>

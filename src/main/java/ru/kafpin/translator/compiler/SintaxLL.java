@@ -562,6 +562,7 @@ public class SintaxLL {
         if (tmp == null) return 102;
 
         if(tmp.type==OutTType.D && tmp.index==11){ //(
+            semantics.d16("(");
             index++;
 
             kod = virazh();
@@ -569,7 +570,8 @@ public class SintaxLL {
 
             tmp=peek();
             if (tmp == null) return 102;
-            if(!(tmp.type==OutTType.D && tmp.index==12)) return 19;
+            if(!(tmp.type==OutTType.D && tmp.index==12)) return 19; //)
+            semantics.d16(")");
             index++;
         } else if (tmp.type==OutTType.I) { // id
             semantics.d3(identifiers.get(tmp.index));

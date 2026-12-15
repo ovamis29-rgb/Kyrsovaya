@@ -12,9 +12,9 @@ public class Semantics {
     int switchCounter;
     Map<String, String[]> variables;
     Map<String, Set<String>> caseLiterals;
-    List<String> semanticErrors = new ArrayList<>();
-    List<String> semanticWarnings = new ArrayList<>();
-    List<String> polis;
+    List<String> semanticErrors;
+    List<String> semanticWarnings;
+    List<String> poliz;
     String globalVar;
 
     public Semantics() {
@@ -22,8 +22,10 @@ public class Semantics {
         this.opStack = new ArrayDeque<>();
         this.switchStack = new ArrayDeque<>();
         variables = new HashMap<>();
-        polis = new ArrayList<>();
+        poliz = new ArrayList<>();
         caseLiterals = new HashMap<>();
+        semanticErrors = new ArrayList<>();
+        semanticWarnings = new ArrayList<>();
     }
 
     public List<String> getSemanticErrors() {
@@ -38,21 +40,21 @@ public class Semantics {
         return semanticWarnings;
     }
 
-    public List<String> getPolis() {
-        return polis;
+    public List<String> getPoliz() {
+        return poliz;
     }
     /**
      * Генерирует начало кода программы
      * */
     public void d0() {
-        polis.add("_start");
+        poliz.add("_start");
     }
 
     /**
      * Генерирует конец кода программы
      * */
     public void d1() {
-        polis.add("_end");
+        poliz.add("_end");
     }
     /**
      * Запоминает тип переменной в глобальную переменную
@@ -70,11 +72,11 @@ public class Semantics {
         if (!variables.containsKey(var)) {
             semanticErrors.add("Error: Переменная '" + var + "' не объявлена");
             jvmStack.push("?");
-            polis.add(var);
+            poliz.add(var);
         }else{
             globalVar = var;
             jvmStack.push(var);
-            polis.add("@"+var);
+            poliz.add("@"+var);
         }
     }
     /**
@@ -111,7 +113,7 @@ public class Semantics {
      * Присваивает результат вершины стека переменной
      */
     public void d6(){
-        polis.add("=");
+        poliz.add("=");
         String value = jvmStack.pop();
         String var = jvmStack.pop();
         String[] info = variables.get(var);
@@ -122,7 +124,7 @@ public class Semantics {
     }
 
     /**
-     * Проверка уникальности значения case + запись сравнения в полис
+     * Проверка уникальности значения case + запись сравнения в полиз
      * @param lit значение case
      */
     public void d8(String lit) {
@@ -132,30 +134,39 @@ public class Semantics {
             if(literals!=null && !literals.add(lit)){
                 semanticErrors.add("Error: Дублирование метки case '"+lit+"'");
             }
-            polis.add(currentVar());
-            polis.add(lit);
-            polis.add("if != goto L"+label+"_else");
+            poliz.add(currentVar());
+            poliz.add(lit);
+            poliz.add("if != goto L"+label+"_else");
         }
     }
 
     /**
-     * Повторно помещает переменную в стек и полис
+     * Повторно помещает переменную в стек и полиз
      */
     public  void d15(){
         jvmStack.push(globalVar);
-        polis.add(globalVar);
+        poliz.add(globalVar);
     }
     /**
-     * Помещает знак операции в стек операций и в полис
+     * Помещает знак операции в стек операций,
+     * при более приоритетный операции отдает на вычисление
      * @param operand знак операции
      */
     public void d9(String operand){
+        int priority = priority(operand);
+        while(!opStack.isEmpty()){
+            String top = opStack.peek();
+            if (top.equals("(") || top.equals("=")) break;
+            if (priority(top)<= priority) d10();
+            else break;
+        }
         opStack.push(operand);
     }
     /**
      *Выполняет операцию на вершине стека операций
      */
     public void d10(){
+        if (opStack.isEmpty()) return;
         String op = opStack.pop();
         if (op.equals("=")) {
             return;
@@ -194,17 +205,17 @@ public class Semantics {
                 result = right;
                 break;
         }
-        if (!op.equals("="))polis.add(op);
+        poliz.add(op);
         jvmStack.push(String.valueOf(result));
     }
 
     /**
-     * Помещает литерал в стек и полис
+     * Помещает литерал в стек и полиз
      * @param lit знаечние литерала
      */
     public void d11(String lit){
         jvmStack.push(lit);
-        polis.add(lit);
+        poliz.add(lit);
     }
 
     /**
@@ -214,7 +225,7 @@ public class Semantics {
         String label = switchStack.pop();
         switchStack.pop();
         caseLiterals.remove(label);
-        polis.add("L"+label+"_end:");
+        poliz.add("L"+label+"_end:");
     }
 
     /**
@@ -222,10 +233,10 @@ public class Semantics {
      */
     public void d13(){
         String label = currentLabel();
-        if(label!=null) polis.add("L"+label+"_else:");
+        if(label!=null) poliz.add("L"+label+"_else:");
     }
     /**
-     * Генерирует метку break с проверкой, что он находится внутри switch и заносит его в полис
+     * Генерирует метку break с проверкой, что он находится внутри switch и заносит его в полиз
      */
     public void d14(){
         String label = currentLabel();
@@ -233,7 +244,20 @@ public class Semantics {
             semanticErrors.add("Error: Оператор break вне оператора switch");
             return;
         }
-        if(label!=null) polis.add("goto L"+label+"_end");
+        if(label!=null) poliz.add("goto L"+label+"_end");
+    }
+    /**
+     * Помещает скобку в стек операций, при закрывающей скобке выполняет действие на вершине стека
+     * @param bracket скобка
+     */
+    public void d16(String bracket){
+        if(bracket.equals("("))opStack.push(bracket);
+        else{
+            while (!opStack.isEmpty() && !opStack.peek().equals("(")) {
+                d10();
+            }
+            if (!opStack.isEmpty()) opStack.pop();
+        }
     }
     /**
      * Возвращает значение переменной по имени
@@ -272,6 +296,16 @@ public class Semantics {
        String var = switchStack.peek();
        switchStack.push(label);
        return var;
+    }
+
+    int priority(String op) {
+        switch (op) {
+            case "(": case ")": return 1;
+            case "*": case "/": case "%": return 2;
+            case "+": case "-": return 3;
+            case "=": return 4;
+            default: return 4;
+        }
     }
 }
 

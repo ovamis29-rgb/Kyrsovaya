@@ -110,8 +110,10 @@ public class MainController {
         });
     }
     private void loadExample(String selected) {
+        clean();
         try {
-            String code = Files.readString(Path.of("src/main/resources/ru/kafpin/translator/examples/"+selected+".txt"));
+            String code = Files.readString(
+                    Path.of("src/main/resources/ru/kafpin/translator/examples/"+selected+".txt"));
             codeTextArea.setText(code);
         } catch (IOException e) {
             codeTextArea.setText("Не удалось открыть файл: " + selected + ".txt");
@@ -119,10 +121,21 @@ public class MainController {
         }
     }
 
+    private void clean(){
+        tokens.clear();
+        lexisTextArea.clear();
+        generatedCodeTextArea.clear();
+        literals.clear();
+        identifiers.clear();
+        semanticsTextArea.clear();
+        polisListView.getItems().clear();
+        varsTable.getItems().clear();
+        polis.clear();
+    }
 
     @FXML
     public void load() {
-        codeTextArea.clear();
+        clean();
         FileChooser chooser = new FileChooser();
         chooser.setTitle("Выберите файл с кодом программы");
         chooser.getExtensionFilters().add(
@@ -171,8 +184,11 @@ public class MainController {
                 allTokens.addAll(lineTokens);
             }
             if (!Leckser.getErrors().isEmpty()) {
-                analyseTextArea.setText("Лексические ошибки:\n" + String.join("\n", Leckser.getErrors()));
+                lexisTextArea.setText("Лексические ошибки:\n" +
+                        String.join("\n", Leckser.getErrors()));
                 return;
+            }else{
+                lexisTextArea.appendText("Успешный лексический анализ\n");
             }
             Leckser.intermTables(allTokens);
             List<OutToken> outTokens = Leckser.finalTokens(allTokens);
@@ -190,19 +206,23 @@ public class MainController {
             if(errCode!=-1){
                 lexisTextArea.setText(parser.error(errCode));
                 return;
+            }else{
+                lexisTextArea.appendText("Успешный синтаксический анализ\n");
             }
             //семантика
             varsTable.setItems(FXCollections.observableArrayList(semantics.getVariables().entrySet()));
-            polis.addAll(semantics.getPolis());
+            polis.addAll(semantics.getPoliz());
             polisListView.setItems(polis);
             List<String> semErrors = semantics.getSemanticErrors();
             List<String> semWarnings = semantics.getSemanticWarnings();
-            for(String e: semantics.getPolis()){
+            for(String e: semantics.getPoliz()){
                 System.out.println(e);
             }
             if (!semErrors.isEmpty()) {
                 String uniqueue = semErrors.stream().distinct().collect(Collectors.joining("\n"));
                 semanticsTextArea.setText(String.join("\n", uniqueue));
+            }else{
+                semanticsTextArea.appendText("Успешный семантический анализ\n");
             }
             if (!semWarnings.isEmpty()) {
                 semanticsTextArea.appendText("\n"+String.join("\n", semWarnings));
@@ -210,12 +230,13 @@ public class MainController {
             if (!semErrors.isEmpty()) {
                 return;
             }
-            coder.generate(semantics.getPolis());
+            coder.generate(semantics.getPoliz());
             generatedCodeTextArea.appendText(coder.getCode().stream()
                     .collect(Collectors.joining("\n")));
+            generatedCodeTextArea.appendText("\nУспешная генерация кода\n");
 
         }catch (Exception e) {
-            analyseTextArea.setText("Ошибка ввода-вывода: " + e.getMessage());
+            generatedCodeTextArea.setText("Ошибка ввода-вывода: " + e.getMessage());
             e.printStackTrace();
         }
     }
