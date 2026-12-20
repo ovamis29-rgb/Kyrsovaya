@@ -120,12 +120,15 @@ public class Leckser {
                 if(idx < chars.length && chars[idx] == '\''){
                     idx++;
                 }else {
-                    error(strNmb," - Тип char '' должен содержать хотя бы один символ!");
+                    error(strNmb," - Незакрытый char-литерал!");
                 }
                 if (word.length()==0) error(strNmb,
                         " - Тип char '' должен содержать хотя бы один символ!");
                 Token tk = new Token(TType.LITERAL,word.toString(),strNmb);
                 result.add(tk);
+            }else {
+                error(strNmb, " - Недопустимый символ '" + ch + "'");
+                idx++;
             }
         }
         return result;

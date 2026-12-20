@@ -120,6 +120,21 @@ public class Semantics {
         if (var.equals("?") || info == null) {
             return;
         }
+        String varType = info[0];
+        boolean valueIsInt = value.matches("-?\\d+");
+        boolean valueIsChar = !valueIsInt && !value.isEmpty();
+
+        if (varType.equals("int") && !valueIsInt) {
+            semanticErrors.add("Error: Несовместимый тип при присваивании переменной '" + var + "'");
+        } else if (varType.equals("char") && !valueIsChar) {
+            semanticErrors.add("Error: Несовместимый тип при присваивании переменной '" + var + "'");
+        }
+        if (valueIsInt) {
+            int v = Integer.parseInt(value);
+            if (v < -32768 || v > 32767) {
+                semanticErrors.add("Error: Переполнение при присваивании переменной '" + var + "'");
+            }
+        }
         info[1] = value;
     }
 
@@ -204,6 +219,9 @@ public class Semantics {
             default:
                 result = right;
                 break;
+        }
+        if (result < -32768 || result > 32767) {
+            semanticErrors.add("Error: Переполнение при арифметической операции");
         }
         poliz.add(op);
         jvmStack.push(String.valueOf(result));

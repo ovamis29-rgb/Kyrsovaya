@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600.0" minWidth="700.0" prefHeight="700.0" prefWidth="900.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.kafpin.translator.controller.MainController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600.0" minWidth="700.0" prefHeight="700.0" prefWidth="1400.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.kafpin.translator.controller.MainController">
    <children>
       <SplitPane dividerPositions="0.2985307212822796" prefHeight="160.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
         <items>
@@ -28,13 +28,19 @@
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <TextArea fx:id="codeTextArea" minHeight="312.0" minWidth="288.79" />
+                        <TextArea fx:id="codeTextArea" minHeight="250.0" minWidth="288.79" />
+                        <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Консоль">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <TextArea fx:id="consolTextArea" maxHeight="1.7976931348623157E308" minHeight="200.0" />
                         <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Примеры программ">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <ListView fx:id="examplesListview" minHeight="200.0" minWidth="200.0">
+                        <ListView fx:id="examplesListview" minHeight="50.0">
                            <VBox.margin>
                               <Insets bottom="5.0" />
                            </VBox.margin></ListView>
@@ -42,6 +48,7 @@
                            <children>
                               <Button fx:id="loadBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#load" text="Загрузить" HBox.hgrow="ALWAYS" />
                               <Button fx:id="clearBtn" layoutX="10.0" layoutY="10.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#clear" text="Сбросить" HBox.hgrow="ALWAYS" />
+                              <Button fx:id="saveBtn" layoutX="185.0" layoutY="10.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#save" text="Сохранить" HBox.hgrow="ALWAYS" />
                               <Button fx:id="runBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#run" text="Запустить" HBox.hgrow="ALWAYS" />
                            </children>
                         </HBox>
@@ -78,40 +85,34 @@
                                                             <ListView fx:id="delimetrsListView" maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS" />
                                                          </children>
                                                       </VBox>
-                                                   </children>
-                                                </HBox>
-                                                <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS">
-                                                   <children>
-                                                      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS">
+                                                      <VBox maxHeight="1.7976931348623157E308">
                                                          <children>
-                                                            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Идентификаторы" />
-                                                            <ListView fx:id="identfListView" maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS" />
+                                                            <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS">
+                                                               <children>
+                                                                  <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS">
+                                                                     <children>
+                                                                        <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Идентификаторы" />
+                                                                        <ListView fx:id="identfListView" maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS" />
+                                                                     </children>
+                                                                  </VBox>
+                                                                  <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS">
+                                                                     <children>
+                                                                        <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Литералы" VBox.vgrow="ALWAYS" />
+                                                                        <ListView fx:id="literalsListView" maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS" />
+                                                                     </children>
+                                                                  </VBox>
+                                                               </children>
+                                                            </HBox>
+                                                            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Токены">
+                                                               <font>
+                                                                  <Font size="16.0" />
+                                                               </font>
+                                                            </Label>
+                                                            <ListView fx:id="tokensListView" maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS" />
                                                          </children>
                                                       </VBox>
-                                                      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS">
-                                                         <children>
-                                                            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Литералы" VBox.vgrow="ALWAYS" />
-                                                            <ListView fx:id="literalsListView" maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS" />
-                                                         </children>
-                                                      </VBox>
                                                    </children>
                                                 </HBox>
-                                                <VBox maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS">
-                                                   <children>
-                                                      <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Токены">
-                                                         <font>
-                                                            <Font size="16.0" />
-                                                         </font>
-                                                      </Label>
-                                                      <ListView fx:id="tokensListView" maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS" />
-                                                      <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Консоль">
-                                                         <font>
-                                                            <Font size="16.0" />
-                                                         </font>
-                                                      </Label>
-                                                      <TextArea fx:id="lexisTextArea" maxHeight="1.7976931348623157E308" minHeight="150.0" VBox.vgrow="ALWAYS" />
-                                                   </children>
-                                                </VBox>
                                              </children>
                                           </VBox>
                                        </children>
@@ -129,7 +130,7 @@
                                              <children>
                                                 <VBox maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS">
                                                    <children>
-                                                      <TableView fx:id="varsTable" prefHeight="200.0" prefWidth="200.0">
+                                                      <TableView fx:id="varsTable" VBox.vgrow="ALWAYS">
                                                         <columns>
                                                           <TableColumn fx:id="nameColumn" prefWidth="75.0" text="Имя" />
                                                           <TableColumn fx:id="typeColumn" prefWidth="75.0" text="Тип" />
@@ -146,13 +147,7 @@
                                                       <Font size="16.0" />
                                                    </font>
                                                 </Label>
-                                                <ListView fx:id="polisListView" prefHeight="200.0" prefWidth="200.0" />
-                                                <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Консоль">
-                                                   <font>
-                                                      <Font size="16.0" />
-                                                   </font>
-                                                </Label>
-                                                <TextArea fx:id="semanticsTextArea" maxHeight="1.7976931348623157E308" />
+                                                <ListView fx:id="polisListView" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS" />
                                              </children>
                                           </VBox>
                                        </children>
@@ -160,13 +155,10 @@
                                  </content>
                             </TitledPane>
                           </panes>
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
                         </Accordion>
-                        <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Консоль генерации кода">
-                           <font>
-                              <Font size="16.0" />
-                           </font>
-                        </Label>
-                        <TextArea fx:id="generatedCodeTextArea" maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                </children>

@@ -68,9 +68,9 @@ public class Coder {
      * Генерирует конец программы
      */
     public void g1(){
-        code.add("return");
-        code.add("MAXSTACK = " + Math.max(maxDepth, 1));
-        code.add("MAXLOCALS = " + Math.max(slotLabel, 1));
+        code.add("      RETURN");
+        code.add("      MAXSTACK = " + Math.max(maxDepth, 1));
+        code.add("      MAXLOCALS = " + Math.max(slotLabel, 1));
     }
     /**
      * Присваивает текущую переменную для присваивания
@@ -83,7 +83,7 @@ public class Coder {
      * @param var имя переменной
      */
     public void g3(String var){
-        code.add("iload "+slot(var));
+        code.add("      iload "+slot(var));
         depth++;
         if(depth>maxDepth) maxDepth=depth;
     }
@@ -92,7 +92,7 @@ public class Coder {
      * ее текущей локальной переменной
      */
     public void g6(){
-        code.add("istore "+slot(currentVar));
+        code.add("      istore "+slot(currentVar));
         depth--;
         if(depth>maxDepth) maxDepth=depth;
     }
@@ -103,15 +103,15 @@ public class Coder {
     public void g10(String op){
         switch (op){
             case "+":
-                code.add("iadd"); break;
+                code.add("      iadd"); break;
             case "-":
-                code.add("isub"); break;
+                code.add("      isub"); break;
             case "*":
-                code.add("imul"); break;
+                code.add("      imul"); break;
             case "/":
-                code.add("idiv"); break;
+                code.add("      idiv"); break;
             case "%":
-                code.add("irem"); break;
+                code.add("      irem"); break;
         }
         depth--;
     }
@@ -121,10 +121,10 @@ public class Coder {
      */
     public void g11(String lit){
         int var = Integer.parseInt(lit);
-        if(var>=0 && var<=5) code.add("iconst_"+var);
-        else if(var>=-128 && var<=127) code.add("bipush "+var);
-        else if(var>=-32768 && var<=32767) code.add("sipush "+var);
-        else code.add("ldc "+var);
+        if(var>=0 && var<=5) code.add("      iconst_"+var);
+        else if(var>=-128 && var<=127) code.add("      bipush "+var);
+        else if(var>=-32768 && var<=32767) code.add("      sipush "+var);
+        else code.add("      ldc "+var);
         depth += 1;
         if(depth>maxDepth) maxDepth=depth;
     }
@@ -140,7 +140,7 @@ public class Coder {
      * @param label имя метки
      */
     public void g14(String label){
-        code.add("goto "+label);
+        code.add("      goto "+label);
     }
 
     /**
@@ -148,7 +148,7 @@ public class Coder {
      * @param elm элемент полиза
      */
     public void g17(String elm){
-        code.add("if_icmpne " + elm.substring(11));
+        code.add("      if_icmpne " + elm.substring(11));
         depth -= 2;
     }
 

@@ -5,6 +5,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+
+
 import java.io.IOException;
 
 public class MainApplication extends Application {
@@ -14,7 +16,7 @@ public class MainApplication extends Application {
         MainApplication.stage = primaryStage;
         try{
             FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("main-view.fxml"));
-            Scene scene = new Scene(loader.load(),950,750);
+            Scene scene = new Scene(loader.load(),1400,750);
             primaryStage.setTitle("Транслятор");
             primaryStage.setScene(scene);
             primaryStage.show();
