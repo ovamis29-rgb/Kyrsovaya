@@ -18,7 +18,7 @@ public class Coder {
     private String currentVar;
 
     public Coder(){
-        file = new File("src/main/resources/ru/kafpin/translator/byteCodes/byteCode.txt");
+        file = new File("src/main/resources/ru/kafpin/translator/byteCode/byteCode.java");
     }
 
     public List<String> getCode() {

@@ -79,8 +79,11 @@ public class MainController {
         File folder = new File("src/main/resources/ru/kafpin/translator/examples");
         String[] exmpls = folder.list();
         List<String> names = Arrays.stream(exmpls)
-                .map(name -> name.substring(0, name.length() - 4))
-                .collect(Collectors.toList());
+                .map(name -> {
+                    int dot = name.lastIndexOf('.');
+                    return dot > 0 ? name.substring(0, dot) : name;
+                })
+                .toList();
         examples.addAll(names);
         examplesListview.setItems(examples);
         words.addAll(Token.serviceWords);
@@ -111,11 +114,11 @@ public class MainController {
         try {
             logger.info("Загрузка примера: {}", selected);
             String code = Files.readString(
-                    Path.of("src/main/resources/ru/kafpin/translator/examples/"+selected+".txt"));
+                    Path.of("src/main/resources/ru/kafpin/translator/examples/"+selected+".c"));
             codeTextArea.setText(code);
         } catch (IOException e) {
             logger.error("Не удалось открыть файл: {}", selected, e);
-            codeTextArea.setText("Не удалось открыть файл: " + selected + ".txt");
+            codeTextArea.setText("Не удалось открыть файл: " + selected + ".c");
             e.printStackTrace();
         }
     }
@@ -136,7 +139,7 @@ public class MainController {
         FileChooser chooser = new FileChooser();
         chooser.setTitle("Выберите файл с кодом программы");
         chooser.getExtensionFilters().add(
-                new FileChooser.ExtensionFilter("Текстовые файлы", "*.txt"));
+                new FileChooser.ExtensionFilter("Файлы Си", "*.c"));
         File file = chooser.showOpenDialog(MainApplication.getStage());
         if(file!=null){
             try{

@@ -79,7 +79,7 @@ public class Leckser {
                             word.append(chars[idx]);
                             idx++;
                         }
-                        error(strNmb,word+" - Идентификатор не может начинаться с цифры!");
+                        error(strNmb,word+" - Недопустимая лексема!");
                         flag = false;
                     }
                 }

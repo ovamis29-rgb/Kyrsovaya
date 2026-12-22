@@ -1,0 +1,31 @@
+2026-12-22 14:25:46.463 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Загрузка примера: div_assign
+2026-12-22 14:25:47.760 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Запуск трансляции
+2026-12-22 14:25:47.782 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Лексический анализ успешен
+2026-12-22 14:25:47.820 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Синтаксический анализ успешен
+2026-12-22 14:25:47.823 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Семантический анализ успешен
+2026-12-22 14:25:47.828 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Генерация кода успешна
+2026-12-22 14:37:43.289 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Запуск трансляции
+2026-12-22 14:37:43.293 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Лексический анализ успешен
+2026-12-22 14:37:43.297 [JavaFX Application Thread] ERROR r.k.t.controller.MainController - Синтаксическая ошибка:  Ожидалось - ')'
+2026-12-22 15:15:45.391 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Загрузка примера: arithmeticExample
+2026-12-22 15:15:50.773 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Запуск трансляции
+2026-12-22 15:15:50.779 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Лексический анализ успешен
+2026-12-22 15:15:50.787 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Синтаксический анализ успешен
+2026-12-22 15:15:50.790 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Семантический анализ успешен
+2026-12-22 15:15:50.797 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Генерация кода успешна
+2026-12-22 15:28:41.570 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Запуск трансляции
+2026-12-22 15:28:41.574 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Лексический анализ успешен
+2026-12-22 15:28:41.577 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Синтаксический анализ успешен
+2026-12-22 15:28:41.579 [JavaFX Application Thread] ERROR r.k.t.controller.MainController - Семантические ошибки: Error: Переменная 'a' не объявлена
+2026-12-22 15:42:22.618 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Запуск трансляции
+2026-12-22 15:42:22.621 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Лексический анализ успешен
+2026-12-22 15:42:22.623 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Синтаксический анализ успешен
+2026-12-22 15:42:22.625 [JavaFX Application Thread] ERROR r.k.t.controller.MainController - Семантические ошибки: Error: Переменная 'a' не объявлена
+2026-12-22 15:42:53.682 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Запуск трансляции
+2026-12-22 15:42:53.685 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Лексический анализ успешен
+2026-12-22 15:42:53.688 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Синтаксический анализ успешен
+2026-12-22 15:42:53.690 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Семантический анализ успешен
+2026-12-22 15:42:53.694 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Генерация кода успешна
+2026-12-22 15:49:57.117 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Запуск трансляции
+2026-12-22 15:49:57.120 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Лексический анализ успешен
+2026-12-22 15:49:57.124 [JavaFX Application Thread] ERROR r.k.t.controller.MainController - Синтаксическая ошибка:  Ожидалось - ')'
