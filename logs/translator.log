@@ -29,3 +29,21 @@
 2026-12-22 15:49:57.117 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Запуск трансляции
 2026-12-22 15:49:57.120 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Лексический анализ успешен
 2026-12-22 15:49:57.124 [JavaFX Application Thread] ERROR r.k.t.controller.MainController - Синтаксическая ошибка:  Ожидалось - ')'
+2026-12-22 19:59:22.000 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Запуск трансляции
+2026-12-22 19:59:22.021 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Лексический анализ успешен
+2026-12-22 19:59:22.050 [JavaFX Application Thread] ERROR r.k.t.controller.MainController - Синтаксическая ошибка:  Ожидалось - ')'
+2026-12-22 20:38:00.785 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Запуск трансляции
+2026-12-22 20:38:00.788 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Лексический анализ успешен
+2026-12-22 20:38:00.791 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Синтаксический анализ успешен
+2026-12-22 20:38:00.793 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Семантический анализ успешен
+2026-12-22 20:38:00.799 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Генерация кода успешна
+2026-12-22 20:50:34.128 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Запуск трансляции
+2026-12-22 20:50:34.132 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Лексический анализ успешен
+2026-12-22 20:50:34.135 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Синтаксический анализ успешен
+2026-12-22 20:50:34.138 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Семантический анализ успешен
+2026-12-22 20:50:34.141 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Генерация кода успешна
+2026-12-22 20:50:38.635 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Запуск трансляции
+2026-12-22 20:50:38.638 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Лексический анализ успешен
+2026-12-22 20:50:38.641 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Синтаксический анализ успешен
+2026-12-22 20:50:38.643 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Семантический анализ успешен
+2026-12-22 20:50:38.646 [JavaFX Application Thread] INFO  r.k.t.controller.MainController - Генерация кода успешна
